@@ -36,7 +36,7 @@
 - `guide/` — 指导正文，八章 + 索引。**每章都有中英两版**（`xxx.md` 与 `xxx.zh-CN.md`）。
 - `spec/` — 规范骨架：`README.md`（怎么读、级别、**符合性声明**、版本与编号策略）、`agent-playbook.md`（agent 的阅读顺序）、
   `mechanism-map.md`（附录：机制对照表，**非规范**——具体工具名只允许出现在它与 `docs/evidence/`）。
-- `spec/rules/` — **55 条规则**，按 8 个板块分目录：
+- `spec/rules/` — **56 条规则**，按 8 个板块分目录：
   `adoption/` `documents/` `layout/` `writing/` `agent-config/` `governance/` `release/` `settings/`。
   板块内**按话题成篇**，共 **22 篇**（如 `release/` = `version.md` / `content.md` / `artifact.md`；
   `settings/` = `branch-protection.md` / `ci.md`），**一条规则是某篇文档「条目」小节里的一节**。

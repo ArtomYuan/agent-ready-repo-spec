@@ -1,6 +1,7 @@
 # 提交规则
 
-> 板块 `governance` · 本页承载 4 条条目：`governance/commit-attribution`（L2 · should · 旧 `R029`）·
+> 板块 `governance` · 本页承载 5 条条目：`governance/commit-attribution`（L2 · should · 旧 `R029`）·
+> `governance/commit-identity`（L2 · should · 旧 —）·
 > `governance/commit-convention`（L3 · may · 旧 `R041`）· `governance/commit-lint-carrier`（L2 · may · 旧 `R028`）·
 > `governance/conventional-subject`（L3 · may · 旧 `R050`）
 > 讲解与事故见 [guide/05 · Agent 参与怎么管理](../../../guide/05-Agent参与怎么管理.zh-CN.md)。
@@ -13,11 +14,12 @@
 本库在 1.4.0 亲手删掉了提交信息的执行载体（`.commitlintrc.json` 与 `提交信息（commitlint）` job），
 结果被它留在 ruleset 里的**那个名字**锁死了 `main` 一次：约定删得掉，引用删不掉。
 
-## 四条条目各管一层
+## 五条条目各管一层
 
 | 你想回答的问题 | 条目 | 载体在哪 | 档位 · 级别 |
 |---|---|---|---|
 | 这次提交是谁写的 | `governance/commit-attribution` | git trailer（`Co-authored-by`） | L2 · should |
+| 提交身份约定写在哪 | `governance/commit-identity` | `AGENTS.md` 里三行（bot 身份 / 人类署名 / 合并方式） | L2 · should |
 | 这个仓库的提交格式是什么 | `governance/commit-convention` | `AGENTS.md` 里的一行 | L3 · may |
 | 谁执行这个格式 | `governance/commit-lint-carrier` | commitlint 配置 + CI job 或 commit-msg hook | L2 · may |
 | 历史真的按格式走了吗 | `governance/conventional-subject` | `git log` 抽样 | L3 · may |
@@ -82,7 +84,8 @@
 ## 提交身份：bot 提交、人类署名、agent 不自带身份
 
 `governance/commit-attribution` 管的是 trailer；**提交身份（author / committer）是另一层**，
-规范在 [Git 身份模板](../../../templates/prompt-github-app-git.md.tmpl) §3 / §4 里定死：
+规范在 [Git 身份模板](../../../templates/prompt-github-app-git.md.tmpl) §3 / §4 里定死。
+三行的写法现在有判据：`governance/commit-identity`（见下方条目）；本节解释它为什么必须写下来。
 
 | 层 | 写什么 | 为什么 |
 |---|---|---|
@@ -147,6 +150,14 @@ git log -1 --format='%b' | grep -i '^co-authored-by:'
 **为什么。** 若你的工具默认给提交加会话署名 trailer（`Co-Authored-By: <model> <noreply 地址>`，具体署名值见 [机制对照表](../../mechanism-map.md)），这是 agent 参与最便宜的审计手段；把它关掉，事后就分不清哪次提交是模型写的。
 
 **怎么做。** 删掉 attribution 的 false / 空字符串；要改文案就保留 trailer，只改署名文案（该工具专有的设置名见 [机制对照表](../../mechanism-map.md)）。
+
+### AGENTS.md 里写明提交身份约定（bot 身份与人类署名）
+
+`governance/commit-identity` · L2 · should · 旧 `—`
+
+**为什么。** 没有这一行，agent 会用自带的本地身份提交（形如 `agent@…local`）——它没有登录记录、没有权限可回收，仓库里没人能确认它是谁。真实反例：`ArtomYuan/strix-hybrid` 2026-11-12/13 的 4 个提交，author 是人类、committer 是本地 agent 身份，两头都不对。把约定写下来，下一个会话的 agent 不用猜。
+
+**怎么做。** 在 `AGENTS.md` 的「硬约定」里写三行：① 提交身份 = bot 账号（`<app>[bot]` + 含 **bot 用户 ID** 的 noreply 邮箱）② 人类署名 = 正文 `Co-authored-by: <user> <user_id>+<user>@users.noreply.github.com` ③ 合并 = PR + squash，审批人不进提交。完整写法与自检命令见 [Git 身份模板](../../../templates/prompt-github-app-git.md.tmpl) §3 / §4；提交后跑 `git log -1 --format='%an <%ae> / %cn <%ce>'` 确认。
 
 ### 仓库自己的提交约定写进 AGENTS.md
 

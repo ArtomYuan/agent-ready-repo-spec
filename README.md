@@ -18,7 +18,7 @@ agents write many of the commits.
 ## How to use it
 
 1. **Read the chapters you need** — start with [guide/README.md](guide/README.md).
-2. **Walk [spec/rules/README.md](spec/rules/README.md)** — 55 items, grouped L0–L3. For each: *do we have it, and if not, why not?*
+2. **Walk [spec/rules/README.md](spec/rules/README.md)** — 56 items, grouped L0–L3. For each: *do we have it, and if not, why not?*
    The reason matters more than the tick.
 3. **Copy what fits** from [templates/](templates/) — `AGENTS.md`, PR template, CODEOWNERS, ADR, adoption record.
 4. **Or hand the whole audit to an agent** — the paste-ready prompt is right below (why it is written this way, and its limits: [spec/audit-prompt.md](spec/audit-prompt.md)). Put your repository at the end and send the whole block.
@@ -28,7 +28,7 @@ Please audit the repository `<owner>/<repo>` against agent-ready-repo-spec, item
 
 Before you start
 1. The spec is these files — read them first, do not write from memory:
-   - index (55 items, one per row): https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/rules/README.md
+   - index (56 items, one per row): https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/rules/README.md
    - agent reading order and audit procedure: https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/agent-playbook.md
    - how to read it, levels, conformance statement: https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/README.md
    - glossary (general terms ↔ concrete file names): https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/mechanism-map.md (appendix, NOT the spec — never use it as a criterion)

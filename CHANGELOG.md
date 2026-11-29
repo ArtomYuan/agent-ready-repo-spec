@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+### Added —— 提交身份约定成为第 56 条规则（specVersion → 3.2.0）
+
+`3.1.0 → 3.2.0`：新增一条 `should` 规则 → **minor**（按 [spec/README.md](spec/README.md)「版本策略」"新增文档章节"同档处理）。
+
+- 新增 `governance/commit-identity`（L2 · should，无旧号）：`AGENTS.md` 里写明提交身份约定——bot 身份、人类署名（`Co-authored-by`）、合并方式（PR + squash）。为什么：没有这一行，agent 会用自带的本地身份提交，不可审计、权限不可回收；真实反例 `ArtomYuan/strix-hybrid` 2026-11-12/13 的 4 个提交。
+- `governance/commits.md`：条目表由四条变五条；新增条目小节；「提交身份」讲解节标出对应判据。
+- 索引：L2 段 19 → 20 条、合计 55 → 56 条；`specVersion` → **3.2.0**（索引、`spec/README.md`、`agent-playbook.md` 示例、issue 模板占位符、README 计数同步）。
+
 ### Added —— 提交身份与归属线索分开写
 
 - `governance/commits.md` 新增一节「提交身份：bot 提交、人类署名、agent 不自带身份」：author/committer 由 bot 账号承担、人类走 `Co-authored-by`、模型署名按工具自带决定是否保留；三条硬约束——agent 的本地身份不得直推主干、bot 邮箱用 bot 用户 ID（非 App ID）、合并走 PR + squash 后 committer 为托管平台。附真实反例（`ArtomYuan/strix-hybrid` 2026-11-12/13 的 4 个提交：author 是人类、committer 是本地 agent 身份）。
