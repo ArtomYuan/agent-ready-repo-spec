@@ -14,7 +14,7 @@
 | 不知道该放哪 / 怎么交接 / 怎么发布 | [guide/06](../guide/06-信息该放哪.zh-CN.md) | 按"变化速度 → 载体"决定落点 |
 | 判据里的通用术语对应到使用者工具的哪个文件 | [mechanism-map.md](mechanism-map.md)（附录，非规范） | 一张对照表；**不要**拿它当判据，也不写进符合性声明 |
 
-要把"体检"整件事一句话交给 agent：把 [audit-prompt.md](audit-prompt.md) 整段发给它，末尾填目标仓库即可。
+要把"体检"整件事一句话交给 agent：用 [README.md 的「怎么用」](../README.md) 里那段可粘贴的提示词（中文见 [README.zh-CN.md](../README.zh-CN.md)），末尾填目标仓库即可；边界说明见 [audit-prompt.md](audit-prompt.md)。
 
 ## 2. 体检怎么做（没有脚本可用，这是设计）
 
