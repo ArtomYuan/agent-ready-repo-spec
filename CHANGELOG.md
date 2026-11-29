@@ -4,6 +4,28 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+`3.0.0 → 3.1.0`：新增 `spec/audit-prompt.md`（新增文档章节 → minor）；判据零变化。
+
+### Added —— 一句话审计（把 55 条判据审到一个仓库上）
+
+- **`spec/audit-prompt.md`**：可直接整段发给 agent 的审计指令块。先读索引 / `agent-playbook.md` / `spec/README.md` /
+  `mechanism-map.md`，判据以承载页「条目」小节为准（索引只导航、ID 不等于路径）；逐条四态判定
+  （符合 / 不符合 / 不适用 / 待确认）并给证据；输出档位菜单、事实清单（已有 / 建议补 / 跳过 + 理由）与调整项表格。
+  **不评分、不替主人声明**——四个符合性条件与采用记录模板只给不签。文件底部附一句话版。
+- README「怎么用」与 `docs/index.md` 各加入口一行；`spec/README.md` 的内容分工补上这个文件。
+
+### Changed —— 不给等级 ≠ 不给菜单
+
+- `spec/agent-playbook.md §2`：原句只写「不要给分数，不要给等级」，读者与 agent 都拿不到"有哪些档位可选"。
+  补一句：把四个成熟阶段摆出来让他选，没选之前事实清单每条标清档位与级别——
+  **菜单、级别、声明条件是信息（必须给）；分数、档位、声明是结论（不替主人下）**。
+
+### Fixed
+
+- `spec/rules/README.md` 的 `specVersion` 声明残留 `2.0.0`（3.0.0 切版漏更该行），改为 `3.0.0` 后再同步到 `3.1.0`。
+
 ## [3.0.0] - 2026-11-28
 
 `2.0.0 → 3.0.0`：6 条规则 ID 改名（承载页与判据句随之更新）——按 [spec/README.md](spec/README.md)

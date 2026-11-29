@@ -19,6 +19,7 @@ agents write many of the commits.
 2. **Walk [spec/rules/README.md](spec/rules/README.md)** — 55 items, grouped L0–L3. For each: *do we have it, and if not, why not?*
    The reason matters more than the tick.
 3. **Copy what fits** from [templates/](templates/) — `AGENTS.md`, PR template, CODEOWNERS, ADR, adoption record.
+4. **Or hand the whole audit to an agent** — paste [spec/audit-prompt.md](spec/audit-prompt.md) (a one-line version sits at its bottom) with your repository at the end. It reads the spec files first, walks all 55 items against your repo with evidence, and returns the level menu plus an adjustment list. No score, no verdict: the target level and any conformance statement stay yours.
 
 That's the whole workflow. There is no command to run, and that is deliberate.
 
