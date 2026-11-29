@@ -1,5 +1,7 @@
 # agent-ready-repo-spec
 
+[English](README.md) | **简体中文**
+
 一套**指导性规范**：当 agent 参与一个 GitHub 仓库的开发时，这个仓库该长什么样——需要哪些文档、怎么布局、
 每份文件怎么写、agent 该怎么用、以及 agent 提交换多时该怎么管。
 

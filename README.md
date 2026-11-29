@@ -1,5 +1,7 @@
 # agent-ready-repo-spec
 
+**English** | [简体中文](README.zh-CN.md)
+
 A **guidance library**: what a GitHub repository should look like when an agent takes part in its development —
 which docs it needs, how to lay it out, how to write each file, how to use an agent, and how to govern it when
 agents write many of the commits.
