@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### Added —— 提交身份与归属线索分开写
+
+- `governance/commits.md` 新增一节「提交身份：bot 提交、人类署名、agent 不自带身份」：author/committer 由 bot 账号承担、人类走 `Co-authored-by`、模型署名按工具自带决定是否保留；三条硬约束——agent 的本地身份不得直推主干、bot 邮箱用 bot 用户 ID（非 App ID）、合并走 PR + squash 后 committer 为托管平台。附真实反例（`ArtomYuan/strix-hybrid` 2026-11-12/13 的 4 个提交：author 是人类、committer 是本地 agent 身份）。
+- `spec/mechanism-map.md` 补「提交身份」「人类归属 trailer」两行，快照日期更新到 2026-11-29。
+- 判据不变（`governance/commit-attribution` 原文未动），`specVersion` 不动。
+
 ### Changed —— 审计提示词正文搬进 README「怎么用」
 
 - 可粘贴的提示词正文原来只在 `spec/audit-prompt.md`，README 第 4 步只有一个链接；现在 README 中英各内嵌完整正文
