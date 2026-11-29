@@ -4,9 +4,9 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [3.1.0] - 2026-11-29
 
-`3.0.0 → 3.1.0`：新增 `spec/audit-prompt.md`（新增文档章节 → minor）；判据零变化。
+`3.0.0 → 3.1.0`：新增 `spec/audit-prompt.md`（新增文档章节 → **minor**，按 [spec/README.md](spec/README.md)「版本策略」）；判据零变化。
 
 ### Added —— 一句话审计（把 55 条判据审到一个仓库上）
 
