@@ -13,7 +13,7 @@
 | 该点哪些仓库设置 | [guide/07-该开哪些设置.zh-CN.md](../guide/07-该开哪些设置.zh-CN.md) |
 | 看填好的 `AGENTS.md` 成品（两种形态） | [examples/](../examples/README.zh-CN.md) |
 | 判据里的通用术语对应到我工具的哪个文件 | [spec/mechanism-map.md](../spec/mechanism-map.md)（附录：机制对照表，非规范） |
-| 把整个审计交给 agent（一句话审计） | [spec/audit-prompt.md](../spec/audit-prompt.md) |
+| 把整个审计交给 agent（提示词正文在 README「怎么用」） | [spec/audit-prompt.md](../spec/audit-prompt.md)（边界说明） |
 | 贡献一条规则或改一章 | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 
 ## 我是 agent，要替人管一个库

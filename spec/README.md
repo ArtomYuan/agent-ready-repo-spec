@@ -8,7 +8,7 @@
 > 查 **[mechanism-map.md](mechanism-map.md)**（附录：机制对照表，**非规范**——不承载判据、不参与符合性声明、允许过期）。
 > 本目录的内容分工：`README.md`（怎么读）与 `agent-playbook.md`（agent 的阅读顺序）是规范骨架，
 > `rules/`（55 条判据）是规范正文，`mechanism-map.md` 只是查表用的附录，
-> `audit-prompt.md` 是**可直接整段发给 agent** 的审计指令模板（把 55 条判据审到一个仓库上并列出调整项）。
+> `audit-prompt.md` 解释审计提示词的边界与已知限制（**可粘贴的正文在 README「怎么用」第 4 步**）。
 
 ## 一个仓库的四个成熟阶段
 

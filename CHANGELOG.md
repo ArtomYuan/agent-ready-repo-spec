@@ -4,6 +4,14 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+### Changed —— 审计提示词正文搬进 README「怎么用」
+
+- 可粘贴的提示词正文原来只在 `spec/audit-prompt.md`，README 第 4 步只有一个链接；现在 README 中英各内嵌完整正文
+  （英文 [README.md](README.md) / 中文 [README.zh-CN.md](README.zh-CN.md)），`spec/audit-prompt.md` 退为边界说明 + 一句话版 + 已知限制。
+  判据不变，`specVersion` 不动。
+
 ## [3.1.0] - 2026-11-29
 
 `3.0.0 → 3.1.0`：新增 `spec/audit-prompt.md`（新增文档章节 → **minor**，按 [spec/README.md](spec/README.md)「版本策略」）；判据零变化。
