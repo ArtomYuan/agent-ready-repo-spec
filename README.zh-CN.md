@@ -17,6 +17,7 @@
 2. **对着 [spec/rules/README.md](spec/rules/README.md) 过一遍** —— 55 条，按 L0–L3 分组。每条只问两件事：
    *我们有吗 / 没有的话理由是什么*。**理由比勾选更重要。**
 3. **挑能用的模板复制过去** —— [templates/](templates/)：`AGENTS.md`、PR 模板、CODEOWNERS、ADR、采用记录。
+4. **或者把整件事交给 agent** —— 把 [spec/audit-prompt.md](spec/audit-prompt.md) 整段发给它（文件底部有一句话版），末尾填你的仓库。它先读规范文件，再逐条对着你的仓库给证据、返回档位菜单与调整项清单。**不给分数、不下结论**：目标档位和符合性声明都归你。
 
 整个流程就这些。**没有命令要跑，这是刻意的。**
 
