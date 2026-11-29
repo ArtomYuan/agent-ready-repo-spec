@@ -4,11 +4,11 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [3.2.0] - 2026-11-30
+
+`3.1.0 → 3.2.0`：新增一条 `should` 规则（第 56 条）→ **minor**（按 [spec/README.md](spec/README.md)「版本策略」新增条目同档处理）；同版收进两处讲解性改动，判据未收紧。
 
 ### Added —— 提交身份约定成为第 56 条规则（specVersion → 3.2.0）
-
-`3.1.0 → 3.2.0`：新增一条 `should` 规则 → **minor**（按 [spec/README.md](spec/README.md)「版本策略」"新增文档章节"同档处理）。
 
 - 新增 `governance/commit-identity`（L2 · should，无旧号）：`AGENTS.md` 里写明提交身份约定——bot 身份、人类署名（`Co-authored-by`）、合并方式（PR + squash）。为什么：没有这一行，agent 会用自带的本地身份提交，不可审计、权限不可回收；真实反例 `ArtomYuan/strix-hybrid` 2026-11-12/13 的 4 个提交。
 - `governance/commits.md`：条目表由四条变五条；新增条目小节；「提交身份」讲解节标出对应判据。
