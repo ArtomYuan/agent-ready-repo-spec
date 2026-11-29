@@ -79,6 +79,38 @@
 | 身份大小写漂移 | 精确匹配只覆盖部分历史 | `git log --all --format='%ae'` 后**区分大小写**去重 |
 | 只信 author 字段 | bot 作者 ≠ 驱动它的人，也 ≠ 批准它的人 | 看 PR 层的声明与批准记录（[pull-requests.md](pull-requests.md)） |
 
+## 提交身份：bot 提交、人类署名、agent 不自带身份
+
+`governance/commit-attribution` 管的是 trailer；**提交身份（author / committer）是另一层**，
+规范在 [Git 身份模板](../../../templates/prompt-github-app-git.md.tmpl) §3 / §4 里定死：
+
+| 层 | 写什么 | 为什么 |
+|---|---|---|
+| **提交身份** | `{{APP_NAME}}[bot]` + bot 的 noreply 邮箱 | 机器人账号可审计、可停用、权限可回收；人类账号不该替 agent 背提交 |
+| **人类痕迹** | 正文 `Co-authored-by: <user> <id>+<user>@users.noreply.github.com` | 计入贡献图，事后能回答"谁要求的" |
+| **模型痕迹** | 工具自带的话原样保留（`governance/commit-attribution`） | squash 后仍在正文，能回答"哪次提交有模型参与" |
+| **批准** | 人类（PR review） | agent 不是最终裁决者（[pull-requests.md](pull-requests.md)） |
+
+三条硬约束，都有真实事故：
+
+1. **agent 不得用自带的本地身份直推主干。** 本地身份通常是"harness 名 + 模型名"拼出来的邮箱
+   （形如 `agent@…local`），它不是可审计账号：没有登录记录、没有权限可回收，仓库里没人能确认它是谁。
+   真实反例：`ArtomYuan/strix-hybrid` 在 2026-11-12/13 有 4 个提交，`author` 是人类、`committer`
+   是一个本地 agent 身份——两头都不对：既没用 bot 身份，也没留人类 trailer。
+2. **bot 的邮箱用 bot 用户 ID，不用 App ID。** 填错只会得到一个"看起来对"的地址（见上一节实测）。
+3. **合并走 PR + squash。** squash 后 `author` = PR 作者（bot）、`committer` = 托管平台自己
+   （`GitHub <noreply@github.com>`）——committer 记的是"谁创建了提交对象"，合并发生在平台服务端，
+   所以是平台；审批人只存在于 PR 记录里，不会写进提交。
+
+自检两行（提交后立刻可跑）：
+
+```bash
+git log -1 --format='author=%an <%ae> / committer=%cn <%ce>'
+git log -1 --format='%b' | grep -i '^co-authored-by:'
+```
+
+第一条应显示 bot；第二条应有人类（工具自带署名时还包括模型）。
+
 ## 格式合规不等于提交信息合格
 
 本库实测：`git log --all --format='%s'` 的 59 条 subject（截至 `06fe228`），**0 条**解析不出

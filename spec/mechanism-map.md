@@ -3,7 +3,7 @@
 > 本表把规范正文的**通用术语**对应到具体工具的机制。
 > **它不是规范**：不承载判据、不参与符合性声明、允许过期。
 > 工具名在本库里只出现在本附录与 `docs/evidence/`（见 [ADR-0014](../docs/adr/0014-tool-neutral-spec.md)）。
-> 按读者工具群增删；快照日期 2026-11-24。
+> 按读者工具群增删；快照日期 2026-11-29。
 
 | 通用术语（规范正文用词） | 具体机制示例（示例而已） |
 |---|---|
@@ -18,6 +18,8 @@
 | 权限声明（deny 清单） | `.claude/settings.json` 的 `permissions.deny` |
 | 机器本地记忆 | Claude Code auto memory |
 | 会话署名 trailer | `Co-Authored-By: <model> <noreply 地址>` |
+| 提交身份（author / committer） | bot 账号：`git config user.name "<app>[bot]"`、`user.email "<bot_user_id>+<app>[bot]@users.noreply.github.com"`；托管平台生成的合并提交，committer 为平台自身（`GitHub <noreply@github.com>`） |
+| 人类归属 trailer | `Co-authored-by: <user> <user_id>+<user>@users.noreply.github.com`（未开隐私保护时用真实邮箱） |
 | 分层机制 | `.claude/rules/*.md` + `paths:`、`.github/instructions/*.instructions.md` + `applyTo` |
 
 ## 出处
