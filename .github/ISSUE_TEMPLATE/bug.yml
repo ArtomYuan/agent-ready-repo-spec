@@ -38,4 +38,4 @@ body:
     id: version
     attributes:
       label: specVersion / commit
-      placeholder: 3.3.0
+      placeholder: 3.3.1

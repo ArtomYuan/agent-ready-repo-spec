@@ -4,6 +4,14 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+### Changed —— 本地日志改成「目录 / 日期」结构（specVersion → 3.3.1）
+
+`3.3.0 → 3.3.1`：只改讲解与落点约定，判据不变 → **patch**。
+
+- 本地日志路径从 .local/DEVLOG.md 改为 **.local/devlog/<YYYY-MM-DD>.md**：按日期分文件，避免单文件无限增长，也避免同一件事被记两遍（本库实测：两个会话各自建了一份 devlog）。忽略规则按目录写：.local/。
+- 同步 documents/environment-independent 的怎么做、guide/06 §0（中英）、spec/agent-playbook.md、	emplates/adoption.md.tmpl。
 ## [3.3.0] - 2026-12-01
 
 `3.2.0 → 3.3.0`：新增第 57 条规则 → **minor**（按 [spec/README.md](spec/README.md)「版本策略」新增条目同档处理）；判据只增不收紧。
