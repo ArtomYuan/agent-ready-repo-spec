@@ -12,7 +12,7 @@
 
 ## 一句话版（不想用整段时）
 
-> 按 agent-ready-repo-spec（<https://github.com/ArtomYuan/agent-ready-repo-spec>）的 56 条判据审计 `<owner/repo>`：
+> 按 agent-ready-repo-spec（<https://github.com/ArtomYuan/agent-ready-repo-spec>）的 57 条判据审计 `<owner/repo>`：
 > 先读 `spec/rules/README.md`、`spec/agent-playbook.md`、`spec/README.md`、`spec/mechanism-map.md` 再动手；
 > 判据以承载页「条目」小节为准，逐条给证据（路径:行号），四态判定（符合 / 不符合 / 不适用 / 待确认），不给分数；
 > **先摆 L0–L3 档位菜单让我选，再给事实清单**；输出「已有 / 建议补（最多 5 条）/ 跳过 + 理由」与调整项表格；

@@ -16,7 +16,7 @@
 ## 怎么用
 
 1. **读你要的那几章** —— 从 [guide/README.zh-CN.md](guide/README.zh-CN.md) 开始。
-2. **对着 [spec/rules/README.md](spec/rules/README.md) 过一遍** —— 56 条，按 L0–L3 分组。每条只问两件事：
+2. **对着 [spec/rules/README.md](spec/rules/README.md) 过一遍** —— 57 条，按 L0–L3 分组。每条只问两件事：
    *我们有吗 / 没有的话理由是什么*。**理由比勾选更重要。**
 3. **挑能用的模板复制过去** —— [templates/](templates/)：`AGENTS.md`、PR 模板、CODEOWNERS、ADR、采用记录。
 4. **或者把整件事交给 agent** —— 可粘贴的提示词正文就在下面（为什么这么写、边界在哪：见 [spec/audit-prompt.md](spec/audit-prompt.md)）。末尾填你的仓库，整段发出去即可。
@@ -26,7 +26,7 @@
 
 开始之前
 1. 规范以下面几份文件为准，动手前先读，不要凭记忆写：
-   - 索引（56 条，一行一条）：https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/rules/README.md
+   - 索引（57 条，一行一条）：https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/rules/README.md
    - agent 的阅读顺序与体检流程：https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/agent-playbook.md
    - 怎么读、级别、符合性声明：https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/README.md
    - 判据里的通用术语 ↔ 具体文件名：https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/spec/mechanism-map.md（附录，非规范，不要拿它当判据）

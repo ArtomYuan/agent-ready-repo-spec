@@ -27,7 +27,7 @@
 | [release/](release/) | 8 | [06 · 信息该放哪](../../guide/06-信息该放哪.zh-CN.md) | [本仓库自审](../../docs/evidence/2026-11-17-repo-self-audit.md) |
 | [settings/](settings/) | 5 | [07 · 该开哪些设置](../../guide/07-该开哪些设置.zh-CN.md) | [分支保护实测](../../docs/evidence/2026-11-17-protection-probe.md) |
 
-合计 **56 条**，8 个板块，`specVersion 3.2.0`。
+合计 **57 条**，8 个板块，`specVersion 3.3.0`。
 
 ## L0 · 任何仓库的底线（5 条）
 
@@ -51,7 +51,7 @@
 | `R015` | [`layout/editorconfig`](layout/root-files.md) | `may` | 存在 .editorconfig |
 | `R016` | [`layout/gitattributes`](layout/root-files.md) | `may` | 存在 .gitattributes（Windows 协作必查） |
 
-## L2 · 有外部使用者（20 条）
+## L2 · 有外部使用者（21 条）
 
 | 旧号 | 规则 | 级别 | 判据 |
 |---|---|---|---|
@@ -75,6 +75,7 @@
 | `R067` | [`release/moving-tags`](release/artifact.md) | `should` | 移动 tag 要留痕（旧 SHA / 新 SHA / 原因），且优先发更正版本 |
 | `R070` | [`release/version-bump-why`](release/version.md) | `should` | 版本号变更要写明升了哪一位、为什么 |
 | `—` | [`governance/commit-identity`](governance/commits.md) | `should` | AGENTS.md 里写明提交身份约定（bot 身份与人类署名） |
+| `—` | [`documents/environment-independent`](documents/essentials.md) | `should` | 仓库文档只写与环境无关的陈述 |
 
 ## L3 · 有 agent 参与开发（24 条）
 
