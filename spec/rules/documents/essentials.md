@@ -1,8 +1,8 @@
 # 三份基础文件规则
 
-> 板块 `documents` · 本页承载 4 条条目：`documents/readme`（L0 · must · 旧 `R001`）·
+> 板块 `documents` · 本页承载 5 条条目：`documents/readme`（L0 · must · 旧 `R001`）·
 > `documents/agents-md`（L0 · must · 旧 `R002`）· `documents/license`（L0 · must · 旧 `R004`）·
-> `documents/license-not-placeholder`（L2 · may · 旧 `R027`）
+> `documents/license-not-placeholder`（L2 · may · 旧 `R027`）· `documents/environment-independent`（L2 · should · 旧 —）
 > 讲解与采样依据见 [guide/01 · 该有什么文档](../../../guide/01-该有什么文档.zh-CN.md)。
 > 通用术语与具体文件名的对应见 [机制对照表](../../mechanism-map.md)（附录，非规范）。
 
@@ -101,6 +101,14 @@ R027 只到 `may` 也是刻意的：它不阻断你达到 L0，而填占位符�
 **为什么。** 占位 LICENSE 在法律上等于没有协议。
 
 **怎么做。** 填入真实年份与著作权人。
+
+### 仓库文档只写与环境无关的陈述
+
+`documents/environment-independent` · L2 · should · 旧 `—`
+
+**为什么。** 只对特定环境成立的陈述——机器容量、数据清单、绝对路径、二进制版本、账号、某一天的状态——进库后环境一变就失效，读者照着做会踩空，还挤占真事实的位置。真实反例：`ArtomYuan/strix-hybrid` 的 `docs/npu/xclbin-build.md` 里成段 `/home/<user>/source/...` 绝对路径，以及把"这台硬件装不下 265.8 GB"当成项目结论写进状态文档——前者换机即断，后者是一次部署盘点，不是项目性质。
+
+**怎么做。** 进库前问三句：① 换一个环境（机器 / 数据 / 账号 / 时间任一变化）还成立吗？② 未来读者能据此做决定或做事吗？③ 它会随会话腐烂吗？三句都过才写进文档；只对特定环境成立 → 本地日志（`.local/DEVLOG.md`，被 `.gitignore` 覆盖），过程与状态 → PR 描述 / issue。**可复现的坑允许进库**，但必须写成「前提（哪个环境）+ 事实 + 怎么验证」，否则它只是日记。自检：`grep -RInE '(/home/|C:\\\\|~/)|装不下|本机|这台' docs/`，命中的逐条判一次。
 
 ## 相关
 
