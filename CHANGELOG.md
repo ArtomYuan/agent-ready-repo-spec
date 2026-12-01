@@ -4,13 +4,13 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [3.3.0] - 2026-12-01
+
+`3.2.0 → 3.3.0`：新增第 57 条规则 → **minor**（按 [spec/README.md](spec/README.md)「版本策略」新增条目同档处理）；判据只增不收紧。
 
 ### Added —— 记录边界：环境现场不进库（specVersion → 3.3.0）
 
-`3.2.0 → 3.3.0`：新增第 57 条规则 → **minor**（按 [spec/README.md](spec/README.md)「版本策略」新增条目同档处理）。
-
-- 新增 `documents/environment-independent`（L2 · should，无旧号）：仓库文档只写与环境无关的陈述；本机现场（容量、清单、路径、版本）归本地日志 `.local/DEVLOG.md`（被忽略）。可复现的坑允许进库，但须写成「前提 + 事实 + 怎么验证」。反例：`ArtomYuan/strix-hybrid` 把 `/home/<user>/source/...` 绝对路径与"这台装不下 265.8 GB"写进 docs。
+- 新增 `documents/environment-independent`（L2 · should，无旧号）：仓库文档只写与环境无关的陈述（换机器、换数据、换账号、换时间仍成立）；环境现场（容量、路径、版本、账号、时间）归本地日志 `.local/DEVLOG.md`（被忽略）。可复现的坑允许进库，但须写成「前提 + 事实 + 怎么验证」。反例：`ArtomYuan/strix-hybrid` 把 `/home/<user>/source/...` 绝对路径与"这台装不下 265.8 GB"写进 docs。
 - `guide/06 §0`：变化速度表补「本地现场 → 不进库」一行；`guide/02`：会议记录与临时笔记改落本地日志（中英同步）。
 - `spec/agent-playbook.md`：新增「记录的默认落点」；`templates/adoption.md.tmpl`：决定表加第 11 行「本地日志（不进库）」。
 - 索引：L2 段 20 → 21 条、合计 56 → 57 条；`specVersion` → **3.3.0**。
