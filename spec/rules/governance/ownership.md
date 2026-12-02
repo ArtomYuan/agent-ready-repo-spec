@@ -121,11 +121,11 @@ token 走环境变量（`GH_TOKEN` 只对 `gh` 生效，原生 git 不认），g
 
 ## 条目
 
-### 治理面有独立 owner，且 agent 不能自行修改
+### 治理面有独立 owner 且开启了 Code Owners 评审要求，agent 不能自行修改
 
 `governance/owner` · L3 · should · 旧 `R044`
 
-**为什么。** `AGENTS.md`、`.github/workflows/`、`CODEOWNERS` 是"规则本身"。谁能改它们，谁就能改自己的权限边界；`CODEOWNERS` 只有一行 `*` 等于没有区分。
+**为什么。** `AGENTS.md`、`.github/workflows/`、`CODEOWNERS` 是"规则本身"。谁能改它们，谁就能改自己的权限边界；`CODEOWNERS` 只有一行 `*` 等于没有区分。**写了 CODEOWNERS 却不开 `Require review from Code Owners`，它只是一份索引**——GitHub 不会因此指派任何人，判据句因此把这半条写进去。
 
 **怎么做。** `CODEOWNERS` 给 `/AGENTS.md`、`/.github/`、（若存在）工具专属资产目录 各单独一行；ruleset 开 `Require review from Code Owners`——**不开它就只是一份索引，不指派任何人**；权限基线里 deny 掉这些路径的 `Edit`。
 

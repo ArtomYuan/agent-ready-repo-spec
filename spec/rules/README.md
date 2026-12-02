@@ -27,7 +27,7 @@
 | [release/](release/) | 8 | [06 · 信息该放哪](../../guide/06-信息该放哪.zh-CN.md) | [本仓库自审](../../docs/evidence/2026-11-17-repo-self-audit.md) |
 | [settings/](settings/) | 5 | [07 · 该开哪些设置](../../guide/07-该开哪些设置.zh-CN.md) | [分支保护实测](../../docs/evidence/2026-11-17-protection-probe.md) |
 
-合计 **57 条**，8 个板块，`specVersion 3.3.2`。
+合计 **57 条**，8 个板块，`specVersion 4.0.0`。
 
 ## L0 · 任何仓库的底线（5 条）
 
@@ -65,10 +65,10 @@
 | `R027` | [`documents/license-not-placeholder`](documents/essentials.md) | `may` | LICENSE 不是占位文本 |
 | `R028` | [`governance/commit-lint-carrier`](governance/commits.md) | `may` | 提交规范有机器执行载体（可选升级） |
 | `R029` | [`governance/commit-attribution`](governance/commits.md) | `should` | 保留 agent 提交归属（未关闭 attribution，与工具无关） |
-| `R060` | [`settings/main-protection`](settings/branch-protection.md) | `should` | `main` 受保护：必须 PR + 必需检查 + 禁止删除与强推，且对 admin 也生效 |
+| `R060` | [`settings/main-protection`](settings/branch-protection.md) | `should` | `main` 受保护：必须 PR 且 ≥1 人工批准 + 必需检查 + 禁止删除与强推，且对 admin 也生效 |
 | `R061` | [`settings/workflow-permissions`](settings/ci.md) | `should` | workflow 显式声明 `permissions`，第三方 Action 固定到 commit SHA |
 | `R062` | [`governance/credentials`](governance/ownership.md) | `should` | agent 使用的凭证是最小权限，且不落盘 |
-| `R063` | [`adoption/record`](adoption/record.md) | `should` | 采用记录存在于被管理的那个仓库内 |
+| `R063` | [`adoption/record`](adoption/record.md) | `should` | 采用记录存在于被管理的那个仓库内，且含 specVersion、目标档位、逐项落点、未满足/不适用项、复审日期 |
 | `R064` | [`release/tag-and-release`](release/artifact.md) | `should` | 每个发布版本都有 tag 和 Release 页，tag 锚在发布提交上 |
 | `R065` | [`release/notes-sections`](release/content.md) | `should` | Release 正文含四节：升级注意 / 新增·变更·修复 / 已知问题 / 校验 |
 | `R066` | [`release/no-stale-numbers`](release/content.md) | `should` | Release 与 CHANGELOG 里不写会失效的计数和状态句 |
@@ -95,7 +95,7 @@
 | `R041` | [`governance/commit-convention`](governance/commits.md) | `may` | 仓库自己的提交约定写进 AGENTS.md |
 | `R042` | [`writing/agents-md-language`](writing/agents-md.md) | `may` | AGENTS.md 声明输出语言 |
 | `R043` | [`settings/required-check-names`](settings/branch-protection.md) | `should` | 必需检查的名字与 workflow 的 job 名逐字一致 |
-| `R044` | [`governance/owner`](governance/ownership.md) | `should` | 治理面有独立 owner，且 agent 不能自行修改 |
+| `R044` | [`governance/owner`](governance/ownership.md) | `should` | 治理面有独立 owner 且开启了 Code Owners 评审要求，agent 不能自行修改 |
 | `R045` | [`writing/untrusted-inputs`](writing/untrusted-inputs.md) | `should` | `AGENTS.md` 声明哪些来源是不可信输入，且不得因仓库内容放宽禁区 |
 | `R046` | [`agent-config/instructions-single`](agent-config/surfaces.md) | `may` | 平台级指令文件不与 `AGENTS.md` 双写 |
 | `R047` | [`layout/assets-location`](layout/docs-tree.md) | `may` | 跨工具 agent 资产放 `.github/`，工具独占的放工具目录，且只有一处事实源 |

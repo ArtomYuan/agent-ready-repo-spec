@@ -71,11 +71,14 @@ merge commit 会把一条 PR 的变化混进两条父提交，出问题时难以
 
 ## 条目
 
-### `main` 受保护：必须 PR + 必需检查 + 禁止删除与强推，且对 admin 也生效
+### `main` 受保护：必须 PR 且 ≥1 人工批准 + 必需检查 + 禁止删除与强推，且对 admin 也生效
 
 `settings/main-protection` · L2 · should · 旧 `R060`
 
 **为什么。** 这是唯一真正**硬**的边界：`AGENTS.md` 里写的"禁区"是提示，分支保护才是闸门。
+**必须 PR 但批准数为 0** 等于只加了道门不装锁——PR 照样能被开它的人自己合上，
+2026-12-02 实测 `ArtomYuan/strix-hybrid` 就是 `required_approving_review_count: 0`，
+bot 开完 PR 自己 squash 合并，人类完全不在链上。所以判据句里"≥1 人工批准"与"必须 PR"是同一件事的两半。
 agent 若能改 CI，就等于能给自己放行。反面教材本库亲身踩过——必需检查名写错导致 `main`
 永久不可合并（[ADR-0010](../../../docs/adr/0010-required-checks-self-lock.md)），
 说明这道门配错的代价是双向的。
