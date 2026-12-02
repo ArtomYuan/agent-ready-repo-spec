@@ -4,9 +4,9 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [3.3.2] - 2026-12-02
 
-`3.3.1 → 3.3.2`：只补采用记录的载体格式，判据不变 → **patch**。
+`3.3.1 → 3.3.2`：判据未变 → **patch**。同版收进两处载体与流程修正：采用记录把「未满足」与「不适用」分开记、一个 PR 一个分支的分支卫生规则。
 
 ### Changed —— 采用记录把「未满足」与「不适用」分开记
 
