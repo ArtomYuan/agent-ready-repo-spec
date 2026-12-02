@@ -4,7 +4,7 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [4.0.0] - 2026-12-02
 
 `3.3.2 → 4.0.0`：三条判据句补上被压缩掉的实质约束，判定结果变严 → **major**（原本合格的做法现在不合格，见 [spec/README.md](spec/README.md)「版本策略」"收紧判据 → major"）。
 
