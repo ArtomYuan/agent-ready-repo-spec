@@ -55,9 +55,10 @@
 声明就会写错数字；把未满足说成不适用，等于用"前提不成立"掩盖欠账。
 
 真实混淆（2026-12-02，`ArtomYuan/strix-hybrid`）：声明写"两处未满足"，而未采用清单里实际有
-四条 `should`——其中 `governance/owner` 是真欠账（漏在声明外），
-`settings/workflow-permissions` / `layout/tool-settings` / `agent-config/permissions-deny`
+四行——其中 `settings/workflow-permissions` / `layout/tool-settings` / `agent-config/permissions-deny`
 是前提不成立（无 workflows、无仓内工具配置），却和欠账混在同一节里。
+（同一次修正还带出第三种错法：把 **L3** 的 `governance/owner` 当成 L2 的欠账算进去——
+档位没对齐，清单条数就会多一条。判"未满足"之前先确认这条判据在你选的档位里。）
 
 ## 设置也要记
 

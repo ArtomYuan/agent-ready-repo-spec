@@ -4,6 +4,20 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+`5.0.0 → 5.0.1`：修正三处把 **L3** 条目当成 L2 欠账的表述。判据一字未改 → **patch**；但下游若曾按旧文本把 `governance/owner` 计入偏离，需复核一次。
+
+### Fixed —— 档位与偏离清单的错配
+
+`governance/owner`（旧 `R044`）是 **L3** 判据，本库目标 **L2**。`spec/README.md` 写明「L2 隐含 L0+L1」——不含 L3，所以这条对本库**不构成偏离**。三处正文此前把它写成"本库不合格"，把一条永远不必满足的判据记成了欠账：
+
+- `spec/rules/governance/ownership.md`：「本库现状：这条不合格」→ 改为「这条是 L3，本库目标 L2」；实测表格保留（它是"若升 L3 会先差在哪"的依据），恢复路径第 5 步加上档位区分——**目标是 L2 时不必写偏离**。
+- `spec/rules/documents/collaboration.md`：「本库长期不合格的那一条」→ 改为「长期不满足，但它是 L3、本库 L2 不计入符合性」。
+- `spec/rules/adoption/record.md`：`strix-hybrid` 的案例曾把 `governance/owner` 说成"真欠账"——那是**第三种错法**（档位没对齐，清单凭空多一条）。改为把该错法本身记进案例。
+
+**影响**：目标 L2 的仓库不再需要为 `governance/owner` 写书面理由；目标 L3 的仓库仍需要，且它确实是单人仓库最难满足的一条。
+
 ## [5.0.0] - 2026-12-02
 
 `4.0.0 → 5.0.0`：第二批 5 条判据句补上内容要求，判定结果变严 → **major**。
