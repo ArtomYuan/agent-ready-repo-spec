@@ -27,7 +27,7 @@
 | [release/](release/) | 8 | [06 · 信息该放哪](../../guide/06-信息该放哪.zh-CN.md) | [本仓库自审](../../docs/evidence/2026-11-17-repo-self-audit.md) |
 | [settings/](settings/) | 5 | [07 · 该开哪些设置](../../guide/07-该开哪些设置.zh-CN.md) | [分支保护实测](../../docs/evidence/2026-11-17-protection-probe.md) |
 
-合计 **57 条**，8 个板块，`specVersion 4.0.0`。
+合计 **57 条**，8 个板块，`specVersion 5.0.0`。
 
 ## L0 · 任何仓库的底线（5 条）
 
@@ -37,15 +37,15 @@
 | `R002` | [`documents/agents-md`](documents/essentials.md) | `must` | 根目录存在 AGENTS.md |
 | `R003` | [`layout/gitignore`](layout/root-files.md) | `must` | 存在 .gitignore |
 | `R004` | [`documents/license`](documents/essentials.md) | `must` | 存在 LICENSE |
-| `R005` | [`settings/ci-exists`](settings/ci.md) | `should` | 有 CI 工作流 |
+| `R005` | [`settings/ci-exists`](settings/ci.md) | `should` | 有 CI 工作流，且至少跑 lint 与 test |
 
 ## L1 · 有人在协作（7 条）
 
 | 旧号 | 规则 | 级别 | 判据 |
 |---|---|---|---|
 | `R010` | [`documents/contributing`](documents/collaboration.md) | `may` | 存在 CONTRIBUTING（人类读者） |
-| `R011` | [`documents/codeowners`](documents/collaboration.md) | `should` | 存在 CODEOWNERS |
-| `R012` | [`documents/pr-template`](documents/collaboration.md) | `should` | 存在 PR 模板 |
+| `R011` | [`documents/codeowners`](documents/collaboration.md) | `should` | 存在 CODEOWNERS，且覆盖 AGENTS.md、`.github/workflows/` 与关键业务目录 |
+| `R012` | [`documents/pr-template`](documents/collaboration.md) | `should` | 存在 PR 模板，且含改动、理由、影响面、验证输出、自检清单 |
 | `R013` | [`documents/issue-template`](documents/collaboration.md) | `should` | Issue 模板带合法 frontmatter |
 | `R014` | [`release/changelog`](release/artifact.md) | `should` | 存在 CHANGELOG |
 | `R015` | [`layout/editorconfig`](layout/root-files.md) | `may` | 存在 .editorconfig |
@@ -55,7 +55,7 @@
 
 | 旧号 | 规则 | 级别 | 判据 |
 |---|---|---|---|
-| `R020` | [`documents/security`](documents/trust.md) | `should` | 存在 SECURITY.md |
+| `R020` | [`documents/security`](documents/trust.md) | `should` | 存在 SECURITY.md，且含支持版本、私密上报通道、响应时限 |
 | `R021` | [`documents/code-of-conduct`](documents/trust.md) | `may` | 存在 CODE_OF_CONDUCT |
 | `R022` | [`layout/docs-index`](layout/docs-tree.md) | `should` | 存在 docs/index.md 文档地图 |
 | `R023` | [`writing/adr-exists`](writing/adr.md) | `should` | 至少有一条 ADR |
@@ -73,7 +73,7 @@
 | `R065` | [`release/notes-sections`](release/content.md) | `should` | Release 正文含四节：升级注意 / 新增·变更·修复 / 已知问题 / 校验 |
 | `R066` | [`release/no-stale-numbers`](release/content.md) | `should` | Release 与 CHANGELOG 里不写会失效的计数和状态句 |
 | `R067` | [`release/moving-tags`](release/artifact.md) | `should` | 移动 tag 要留痕（旧 SHA / 新 SHA / 原因），且优先发更正版本 |
-| `R070` | [`release/version-bump-why`](release/version.md) | `should` | 版本号变更要写明升了哪一位、为什么 |
+| `R070` | [`release/version-bump-why`](release/version.md) | `should` | 版本号变更要写明升了哪一位、为什么，且落点比 PR 描述活得久 |
 | `—` | [`governance/commit-identity`](governance/commits.md) | `should` | AGENTS.md 里写明提交身份约定（bot 身份与人类署名） |
 | `—` | [`documents/environment-independent`](documents/essentials.md) | `should` | 仓库文档只写与环境无关的陈述 |
 
