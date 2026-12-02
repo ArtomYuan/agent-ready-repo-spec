@@ -24,6 +24,7 @@
 
 ## 自检清单
 
+- [ ] 这是一个新分支吗？（同名分支已合并的，不得复用；一 PR 一分支）
 - [ ] `spec/rules/README.md` 是规则唯一改动源（没有第二份清单）
 - [ ] 中英两版在同一 PR 内同步（[ADR-0008](../docs/adr/0008-bilingual-equal-status.md)）
 - [ ] `CHANGELOG.md` 已更新；判据变化已升 `specVersion`

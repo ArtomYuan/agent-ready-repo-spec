@@ -15,6 +15,13 @@
 - `spec/README.md`：符合性声明条件 2 补一句——前提不成立的「不适用」项不计入，但须写清前提。
 - 动因（实测）：`ArtomYuan/strix-hybrid` 的声明写"两处未满足"，未采用清单里实际四条 `should`——一条真欠账（`governance/owner`）漏在声明外，三条前提不成立（无 workflows、无仓内工具配置）却与欠账混在一节。
 
+### Changed —— 一个 PR 一个分支，合并后名字作废
+
+- `AGENTS.md`「提交与 PR」：分支规则补三条——`<slug>` 描述内容、**一个 PR 一个分支且合并后该名字作废**、开分支前用 `git ls-remote --heads origin <名>` 查重（并注明合并后分支已删、查重只防未合并的撞名，不复用靠纪律）。
+- `templates/PULL_REQUEST_TEMPLATE.md.tmpl` 与本库 `.github/PULL_REQUEST_TEMPLATE.md` 的自检清单各加一条：这是一个新分支吗？
+- 动因（实测）：`docs/readme-audit-prompt` 在 PR #46 合并后一分钟被复用重建，导致 PR #47 又要一次批准。
+- 判据未变，`specVersion` 不动。
+
 ## [3.3.1] - 2026-12-01
 
 `3.3.0 → 3.3.1`：只改讲解与落点约定，判据不变 → **patch**。
