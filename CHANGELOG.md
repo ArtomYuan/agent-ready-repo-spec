@@ -4,7 +4,7 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [5.0.1] - 2026-12-03
 
 `5.0.0 → 5.0.1`：修正三处把 **L3** 条目当成 L2 欠账的表述。判据一字未改 → **patch**；但下游若曾按旧文本把 `governance/owner` 计入偏离，需复核一次。
 
