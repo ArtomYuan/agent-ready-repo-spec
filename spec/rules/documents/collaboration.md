@@ -40,8 +40,10 @@ owner **必须是人类账号或团队，不能是 bot 或 agent**：闸门由�
 
 **本库自己就是"形式合规、闸门无效"的样本**：`.github/CODEOWNERS` 五条规则（`*`、`/spec/`、`/guide/`、
 `/AGENTS.md`、`/.github/`）全指向同一个 `@ArtomYuan`——文件在、覆盖也对，但没有一条路径有独立的第二双眼睛。
-这正是 `governance/owner`（旧 `R044`）在本库长期不合格的那一条，本库在 [guide/00 §6](../../../guide/00-接入决策.zh-CN.md)
-与 CHANGELOG `1.5.0` 节自曝过它（当时 `release/self-noncompliance` 还不存在，未走 Release「已知问题」落点）。
+这正是 `governance/owner`（旧 `R044`）在本库长期**不满足**的那一条；但它是 **L3** 判据，
+本库目标 **L2**，所以不计入符合性——它是"若升 L3，第一个会不合格的地方"。本库在
+[guide/00 §6](../../../guide/00-接入决策.zh-CN.md) 与 CHANGELOG `1.5.0` 节自曝过它
+（当时 `release/self-noncompliance` 还不存在，未走 Release「已知问题」落点）。
 owner 归属与 `Require review from Code Owners` 开关见 [治理面归属规则](../governance/ownership.md)，
 ruleset 六项见 [分支保护规则](../settings/branch-protection.md)。
 
