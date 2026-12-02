@@ -4,7 +4,7 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [5.0.0] - 2026-12-02
 
 `4.0.0 → 5.0.0`：第二批 5 条判据句补上内容要求，判定结果变严 → **major**。
 
