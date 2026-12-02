@@ -86,7 +86,11 @@
 
 ## 提交与 PR
 
-- 分支：`feat/<slug>`、`fix/<slug>`、`docs/<slug>`、`chore/<slug>`
+- 分支：`feat/<slug>`、`fix/<slug>`、`docs/<slug>`、`chore/<slug>`，`<slug>` 描述这次改动的内容。
+- **一个 PR 一个分支；分支一旦合并，该名字作废。** 任何新改动都开新分支、提新 PR。
+  复用会重建同名分支，让新 PR 又要一次批准（实测 #46→#47 就是一分钟后的复用）。
+- 开分支前先查远端：`git ls-remote --heads origin <分支名>`——有输出就说明这名字用过，换一个。
+  **注意**：合并后分支已被删，查不到旧名，所以查重只防"未合并的撞名"；"不复用"靠第二条的纪律。
 - **main 受保护**：所有变更都走 PR，直推会被拒绝（[ADR-0004](docs/adr/0004-all-changes-via-pr.md)）。
 - PR 描述用 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)，四段：改了什么 / 下一步 / 非目标 / 怎么验证的。
 
