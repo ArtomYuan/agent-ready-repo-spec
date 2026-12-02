@@ -4,6 +4,24 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+`4.0.0 → 5.0.0`：第二批 5 条判据句补上内容要求，判定结果变严 → **major**。
+
+### Changed —— 判据句补全被压缩掉的实质约束（第二批五条）
+
+第一批（4.0.0）修了三条，这批修剩下的五条：判据句只说"存在"，而「怎么做」有内容要求——于是空文件、空模板、只打印一行的 workflow 都能过。
+
+- `documents/codeowners`（旧 `R011`）：补**覆盖范围**（AGENTS.md、`.github/workflows/`、关键业务目录）。只写一行 `*` 或只覆盖无关目录时，指派的还是同一个人。
+- `documents/pr-template`（旧 `R012`）：补**内容五项**（改动、理由、影响面、验证输出、自检清单）。空模板拿不到任何结构化信息。
+- `documents/security`（旧 `R020`）：补**三要素**（支持版本、私密上报通道、响应时限）。一句"有问题发邮件"无法让报告者知道发给谁、多久有回应。
+- `settings/ci-exists`（旧 `R005`）：补**至少跑 lint 与 test**。只打印一行日志的 workflow 是绿色的装饰，不是可拒绝 agent 的依据。
+- `release/version-bump-why`（旧 `R070`）：补**落点比 PR 描述活得久**。写在 PR 描述里等于没写——PR 会被 squash 掉。
+
+**影响**：五条变严后，空模板、空 CODEOWNERS、装饰性 workflow、只写一句的 SECURITY.md、以及只在 PR 描述里写升号理由的仓库，会从"满足"变"未满足"。
+
+至此 57 条判据句与「怎么做」的实质约束已对齐；上一轮审计发现的 8 处压缩全部处理完毕。
+
 ## [4.0.0] - 2026-12-02
 
 `3.3.2 → 4.0.0`：三条判据句补上被压缩掉的实质约束，判定结果变严 → **major**（原本合格的做法现在不合格，见 [spec/README.md](spec/README.md)「版本策略」"收紧判据 → major"）。

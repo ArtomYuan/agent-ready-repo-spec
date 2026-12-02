@@ -79,19 +79,19 @@ ruleset 六项见 [分支保护规则](../settings/branch-protection.md)。
 
 **怎么做。** 在根或 .github/ 放一个 CONTRIBUTING.md 作入口，详细内容放 docs/ 或 contributing/ 目录并在入口里指过去；私有库且不收外部 PR 可以不管。
 
-### 存在 CODEOWNERS
+### 存在 CODEOWNERS，且覆盖 AGENTS.md、`.github/workflows/` 与关键业务目录
 
 `documents/codeowners` · L1 · should · 旧 `R011`
 
-**为什么。** 按路径自动指派评审人，是 agent 改动的第一道人工闸门；需同时开启 Require review from Code Owners。
+**为什么。** 按路径自动指派评审人，是 agent 改动的第一道人工闸门；需同时开启 Require review from Code Owners。**只有一行 `*` 或只覆盖无关目录时，它指派的还是同一个人**——判据句因此要求覆盖到治理面、`.github/workflows/` 与关键业务目录。
 
 **怎么做。** 加 CODEOWNERS，覆盖工具专属资产目录（若存在）、.github/workflows/、AGENTS.md 与关键业务目录。
 
-### 存在 PR 模板
+### 存在 PR 模板，且含改动、理由、影响面、验证输出、自检清单
 
 `documents/pr-template` · L1 · should · 旧 `R012`
 
-**为什么。** 模板是唯一能稳定拿到的结构化信息（改了什么/为什么/怎么验证的）。
+**为什么。** 模板是唯一能稳定拿到的结构化信息（改了什么/为什么/怎么验证的）。**空模板或不含这几项的模板拿不到这些信息**——判据句因此把"含哪些节"写进去。
 
 **怎么做。** 加 .github/PULL_REQUEST_TEMPLATE.md，含改动、理由、影响面、验证输出、自检清单。
 

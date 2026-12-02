@@ -65,11 +65,11 @@ permissions:
 
 ## 条目
 
-### 有 CI 工作流
+### 有 CI 工作流，且至少跑 lint 与 test
 
 `settings/ci-exists` · L0 · should · 旧 `R005`
 
-**为什么。** 没有 CI，agent 的改动就没有可拒绝的依据。
+**为什么。** 没有 CI，agent 的改动就没有可拒绝的依据。**但一个只打印一行日志的 workflow 不算**——判据句因此要求它至少真的跑 lint 与 test，否则"有 CI"只是一个绿色的装饰。
 
 **怎么做。** 加 `.github/workflows/ci.yml`，至少跑 lint + test。
 
