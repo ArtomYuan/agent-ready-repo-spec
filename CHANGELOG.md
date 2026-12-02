@@ -4,6 +4,22 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+`3.3.2 → 4.0.0`：三条判据句补上被压缩掉的实质约束，判定结果变严 → **major**（原本合格的做法现在不合格，见 [spec/README.md](spec/README.md)「版本策略」"收紧判据 → major"）。
+
+### Changed —— 判据句补全被压缩掉的实质约束（第一批三条）
+
+判据句（条目 H3 与索引「判据」列）此前只写了"怎么做"里的一部分约束，于是照着判据句审计的人会漏判。这一批修三条，全部有真实误判：
+
+- `settings/main-protection`（旧 `R060`）：判据句补 **≥1 人工批准**。原文只写"必须 PR"，而"怎么做"一直要求 `≥1 人工批准`。实测 `ArtomYuan/strix-hybrid` 的 ruleset 是 `required_approving_review_count: 0`，bot 开完 PR 自己 squash 合并，人类完全不在链上——审计会话按判据句判为"满足"。
+- `adoption/record`（旧 `R063`）：判据句补**必含字段**（`specVersion`、目标档位、逐项落点、未满足/不适用项、复审日期）。原文只写"存在于被管理的那个仓库内"，一份只写"我们采用了"的文件也能过。
+- `governance/owner`（旧 `R044`）：判据句补**必须开启 Code Owners 评审要求**。原文只写"有独立 owner"，而"怎么做"明说"不开 `Require review from Code Owners`，`CODEOWNERS` 只是一份索引，不指派任何人"。
+
+同批发现但**未改**的 5 条（存在性判据缺内容要求）：`documents/codeowners`、`documents/pr-template`、`documents/security`、`settings/ci-exists`、`release/version-bump-why`——留待第二批。
+
+**影响**：这三条变严后，`required_approving_review_count: 0`、采用记录缺字段、开了 CODEOWNERS 却未开评审要求的仓库，会从"满足"变"未满足"。受影响仓库需在采用记录里补书面理由，或改设置。
+
 ## [3.3.2] - 2026-12-02
 
 `3.3.1 → 3.3.2`：判据未变 → **patch**。同版收进两处载体与流程修正：采用记录把「未满足」与「不适用」分开记、一个 PR 一个分支的分支卫生规则。
