@@ -46,6 +46,7 @@ Audit
 - If you are unsure whether a rule applies, say where you are stuck; do not loosen the criteria.
 
 Choice and declaration (present the menu; do not choose for me)
+- **Hard order first**: until the level is confirmed, read only — read files, read platform settings, list facts. Do not modify any file, do not change any setting, do not commit. Group the findings by level ("L0 needs 2, L2 needs 5") so the owner picks by cost, rather than arriving after you have already changed things.
 - Start the report with the level menu, four lines copied from the spec: L0 onboarding cost (handover in 30 seconds) / L1 collaboration entry (nobody asks "how do I contribute") / L2 traceability (you can look things up and trace decisions) / L3 sustainable agent participation (changes can be rejected, reverted, and do not rot). Levels are cumulative: L2 implies L0+L1.
 - Then ask "which level are you targeting?" Until I answer, still give the facts — mark every item with its level and severity; do not default a level for me.
 - If I want to declare "conforms to agent-ready-repo-spec X.Y.Z, target level Lx": hand me the four conditions — all must within the target level met; every unmet should has a written reason; the adoption record lives in the managed repo (specVersion, target level, decision maker, review date); may does not count — plus the adoption template link (https://raw.githubusercontent.com/ArtomYuan/agent-ready-repo-spec/main/templates/adoption.md.tmpl). Do not write or sign it for me.
