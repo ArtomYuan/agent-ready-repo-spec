@@ -4,7 +4,7 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
-## [Unreleased]
+## [5.0.2] - 2026-12-05
 
 `5.0.1 → 5.0.2`：把「先定档位」提到流程第一步。判据未改 → **patch**。
 
