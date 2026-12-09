@@ -4,6 +4,31 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)。
 更细的过程（谁在什么时候改了什么）看 `git log` 与 `docs/adr/`。
 
+## [Unreleased]
+
+## [5.1.0] - 2026-12-09
+
+`5.0.2 → 5.1.0`：新增两节文档章节，判据一字未改 → **minor**。
+
+### Added —— 两处覆盖缺口补上章节
+
+- `guide/03` §2「不可信输入（提示注入）」：`writing/untrusted-inputs`（旧 `R045`）此前只有判据与承载页，
+  指南侧没有对应章节，承载页那句「讲解见 guide/03」是死指向。中英同步新增。
+- `guide/05` §1.3「提交身份」：`governance/commit-identity`（3.2.0 起）在 `AGENTS.md` 里没有落点，补齐三行约定
+  （bot 身份 / 人类署名 / PR + squash），并补一章解释。
+- `templates/AGENTS.md.tmpl` 同步「不可信输入」节；`spec/mechanism-map.md` 补 attribution、内置指令开关、
+  指针语法、hook 退出码四行，消掉正文里的悬空指针。
+
+### Fixed —— 审计收尾
+
+- 两个 PR 模板的自检清单从 6 条收到 5 条；`spec/rules/writing/pr-template.md` 的实测表改成改后数据；
+  本库模板补「为什么」「影响面」两节（`documents/pr-template` / 旧 `R012`）。
+- `guide/07` 英文 bypass 行的因果修正；`guide/02` 形态数、`guide/06` 标题与「两类 / 三类」、`guide/00` 的「七组」
+  等双语与计数漂移。
+- `spec/rules/release/artifact.md` 对 `v1.4.0` 的表述改为「从未移动、决定不重钉」。
+- `.github/ISSUE_TEMPLATE/feature.yml` 删掉已随 ADR-0009 消失的 `check.kind`；`examples/small-repo/AGENTS.md`
+  补「Commands」「Never」两节。
+
 ## [5.0.2] - 2026-12-05
 
 `5.0.1 → 5.0.2`：把「先定档位」提到流程第一步。判据未改 → **patch**。

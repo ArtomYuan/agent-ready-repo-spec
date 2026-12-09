@@ -21,6 +21,10 @@
 | 提交身份（author / committer） | bot 账号：`git config user.name "<app>[bot]"`、`user.email "<bot_user_id>+<app>[bot]@users.noreply.github.com"`；托管平台生成的合并提交，committer 为平台自身（`GitHub <noreply@github.com>`） |
 | 人类归属 trailer | `Co-authored-by: <user> <user_id>+<user>@users.noreply.github.com`（未开隐私保护时用真实邮箱） |
 | 分层机制 | `.claude/rules/*.md` + `paths:`、`.github/instructions/*.instructions.md` + `applyTo` |
+| 会话署名开关（attribution） | Claude Code 的 `attribution`（`attribution.commit` 留空即隐藏；旧名 `includeCoAuthoredBy` 已弃用） |
+| 工具内置提交 / PR 指令 | Claude Code 的 `includeGitInstructions`（默认开启，仓库另有约定时先关掉再写进 `AGENTS.md`） |
+| 指令文件指针语法 | Claude Code 的 `@path` 导入（如 `@AGENTS.md`） |
+| hook 退出码 | Claude Code：`0` 放行、`2` 阻塞并把 stderr 回传给模型、其他非零只报错不阻塞 |
 
 ## 出处
 

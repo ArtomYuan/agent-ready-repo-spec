@@ -48,12 +48,12 @@
 而是"全勾了交上去"——于是清单从**证据**退化成**噪音**，而且比没有更糟，因为它给了 reviewer 一个
 "已经自查过"的假信号。
 
-实测两个模板都卡在 5：
+实测两个模板的自检清单都是 5 条（「影响面」的 4 个框另计，见下）：
 
 | 文件 | 行数 | 复选框总数 | 分布 |
 |---|---:|---:|---|
 | [templates/PULL_REQUEST_TEMPLATE.md.tmpl](../../../templates/PULL_REQUEST_TEMPLATE.md.tmpl) | 33 | 9 | 影响面 4 + 自检清单 5 |
-| [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md) | 35 | 5 | 全部在自检清单 |
+| [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md) | 46 | 9 | 影响面 4 + 自检清单 5 |
 
 注意"影响面"那 4 个框**不算进自检预算**：它们不是"我确认我做了 X"，而是"这次改动涉及哪些面"，
 功能是**路由 reviewer 的注意力**（勾了"公共 API 变更"，reviewer 就去查 CHANGELOG）。

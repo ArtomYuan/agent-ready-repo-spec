@@ -43,13 +43,17 @@ approves.
 | Allow force pushes / deletions | ❌ | protects history |
 | **Do not allow bypassing** | ✅ | admins must go through the gate too; use a ruleset **bypass list** for emergencies instead of "admins can bypass anything" |
 
-Two notes on bypass:
+Three notes on bypass:
 
 - This setting decides whether all of the above still holds when someone is in a hurry. The motive is rarely malice —
   it is "I need to ship". Once agents make changes cheap, that motive shows up far more often.
 - Exceptions can exist, but they must be **authorised and recorded**: enable `Do not allow bypassing`, name who may
   bypass in the ruleset bypass list, and write down why in an ADR.
   **"Depends on the team" is not a setting; it is a way of forgetting.**
+- This repo turns admin enforcement on (`enforce_admins = true`, see [ADR-0004](../docs/adr/0004-all-changes-via-pr.md)
+  and [the protection probe](../docs/evidence/2026-11-17-protection-probe.md)); write the break-glass path as
+  "who can edit the ruleset + the shortest recovery", see [ADR-0010](../docs/adr/0010-required-checks-self-lock.md).
+  **The spec allows exceptions; it requires them to be written down.**
 
 ### 1.2 Give the governance surface its own owners
 
@@ -68,6 +72,20 @@ A personal `settings.json` can be edited; **managed settings (pushed by the org)
 Anything that must hold company-wide belongs there. Rules that live in the repository are only "this repo's convention".
 
 ---
+
+### 1.3 Commit identity
+
+The criterion is `governance/commit-identity` (L2 · should): `AGENTS.md` states three things. Miss one and it becomes
+an audit black hole six months later.
+
+- **The author is the bot**: `<app>[bot]` plus a noreply address containing the bot user ID. Never let a human account
+  carry an agent's commits — when you revoke access you lose the trail.
+- **Human credit goes in the body**: `Co-authored-by: <user> <user_id>+<user>@users.noreply.github.com` — the only
+  trace of who worked on it with the agent.
+- **The merge method is fixed**: PR + squash; the approver stays out of the commit. Approvals live on the platform.
+
+One self-check: `git log -1 --format='%an <%ae> / %cn <%ce>'`. If author and committer differ, either someone rewrote
+the agent's commit or the platform merged it — both should be explainable.
 
 ## 2. When may work start: gates real repositories use
 

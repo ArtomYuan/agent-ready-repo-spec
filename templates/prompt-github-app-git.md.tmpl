@@ -108,7 +108,7 @@ git config core.quotepath false    # 中文文件名不显示成 \xxx
 | `401` 但仓库能读 | 拿 installation token 去调 `GET /user` | 显式给 owner，别依赖 `/user` |
 | `push` 报 `GH007` | 账号开了邮箱隐私保护，却用了真实邮箱 | 改用方案 A 的 noreply 邮箱 |
 | `405 New changes require approval from someone other than the last pusher` | 仓库 ruleset/分支保护要求"非最后推送者批准" | 请人类批准；不要绕过 |
-| PR 的 assignee 是空的 | `POST /pulls` 的 `assignees` 字段会被静默忽略 | 开完 PR 再 `POST /issues/{{number}}/assignees` |
+| PR 的 assignee 是空的 | `POST /pulls` 的 `assignees` 字段会被静默忽略 | 开完 PR 再 `POST /issues/{{PR_NUMBER}}/assignees` |
 | `PATCH /repos/...` 返回 200 但设置没变 | App 缺 `administration` 权限，字段被静默忽略 | 改完再 `GET` 一次确认；否则请人手动改 |
 | commitlint 失败 | 标题以大写缩写开头 / 缺 type | `feat(scope): 中文或小写开头` |
 

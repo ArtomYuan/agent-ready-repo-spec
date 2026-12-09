@@ -1,7 +1,7 @@
 # 不可信输入规则
 
 > 板块 `writing` · 本页承载 1 条条目：`writing/untrusted-inputs`（L3 · should · 旧 `R045`）
-> 讲解见 [guide/03 · 文档该怎么写](../../../guide/03-文档该怎么写.zh-CN.md)。
+> 讲解见 [guide/03 · 文档该怎么写](../../../guide/03-文档该怎么写.zh-CN.md) §2「不可信输入」。
 
 ## 一句话
 

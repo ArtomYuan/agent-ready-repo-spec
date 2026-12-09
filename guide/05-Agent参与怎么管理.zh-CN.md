@@ -41,7 +41,7 @@
 | Allow force pushes / deletions | ❌ | 保护历史 |
 | **Do not allow bypassing** | ✅ | 开了之后管理员也必须走门禁；紧急通道改用 Rulesets 的 **bypass list** 精确授权，而不是靠"管理员都能绕过" |
 
-**关于 bypass，两条必须说清的补充**
+**关于 bypass，三条必须说清的补充**
 
 - 这一项决定了上面整张表在"赶时间"时还算不算数。绕过的动机通常不是恶意，而是"我急着发"——而 agent 让改动变便宜之后，这个动机出现得更频繁。
 - 例外可以存在，但要**被授权并被记录**：开 `Do not allow bypassing`，在 Rulesets 的 bypass list 里点名"谁可以在什么条件下绕过"，并把"为什么允许"写进 ADR。**"视团队"不是一种设置，是一种遗忘。**
@@ -64,6 +64,17 @@
 需要"全公司都必须遵守"的几条，放这一层；放在仓库里的规则，永远只是"这个仓库的约定"。
 
 ---
+
+### 1.3 提交身份约定
+
+判据是 `governance/commit-identity`（L2 · should）：`AGENTS.md` 明确三件事，缺一条都会在半年后变成审计黑洞。
+
+- **作者是 bot**：`<app>[bot]` 加含 bot 用户 ID 的 noreply 邮箱。别用人类身份替 agent 背提交——回收权限时你会找不到它做过什么。
+- **人类署名在正文**：`Co-authored-by: <user> <user_id>+<user>@users.noreply.github.com`，这是"谁和它一起做的"的唯一痕迹。
+- **合并方式写死**：PR + squash，审批人不进提交；审批记录留在平台上。
+
+自检一条命令：`git log -1 --format='%an <%ae> / %cn <%ce>'`。author 与 committer 不一致时，要么有人替 agent 改过提交，
+要么平台代合过——两种情况都该能解释。
 
 ## 2. 什么时候允许动手：真实仓库的门槛
 
