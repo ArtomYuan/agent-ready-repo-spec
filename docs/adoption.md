@@ -5,10 +5,11 @@
 > 规则见 [`adoption/record`](../spec/rules/adoption/record.md)：没有这份记录，
 > 「本仓库符合 agent-ready-repo-spec」只是一句口头承诺。
 
-- **specVersion**：5.0.2
+- **specVersion**：5.1.0
 - **采用日期**：2026-11-16
 - **记录创建**：2026-12-09。此前以 ADR-0004 + ADR-0003 充当记录，两份 ADR 都不含
   `specVersion`、目标档位、逐项落点与复审日期，不满足 `adoption/record` 的必含字段。
+  同日随 5.1.0 更新：补两节文档、关掉 R012 与 `commit-identity` 两项欠账、R067 改判不适用。
 - **决策人**：@ArtomYuan
 - **目标等级**：**L2**（L2 隐含 L0 + L1，**不含 L3**）
 
@@ -39,24 +40,14 @@
   代价：CI 确实"有东西会红"，但不满足判据字面要求的「至少跑 lint 与 test」。
   恢复路径：加一个 markdown lint job 即可满足；规则页已自曝
   （[settings/ci.md](../spec/rules/settings/ci.md)）。
-- **`documents/pr-template`（旧 `R012`，L1 · should）**
-  理由：模板按本库原有的「四段」写，5.0.0 收紧 R012（补「理由」「影响面」）时没有回头同步。
-  代价：`.github/PULL_REQUEST_TEMPLATE.md` 缺这两节。
-  恢复路径：补两节即可，改动量小于十行。
-- **`release/moving-tags`（旧 `R067`，L2 · should）**
-  理由：2.0.0 重锚 `v1.4.0` 时只记了结论，没有把「旧 SHA / 新 SHA / 原因」放进同一条记录。
-  代价：留痕散在 CHANGELOG、ADR 与 Release 三处，无法一处核对。
-  恢复路径：在 `CHANGELOG.md` 的 1.5.0 节补一条完整留痕。
-- **`governance/commit-identity`（L2 · should）**
-  理由：3.2.0 新增该条目，本库当时没有回头补 `AGENTS.md`。
-  代价：提交身份约定只体现在提交历史与 CI 的实际行为里，不在文档里。
-  恢复路径：在 `AGENTS.md`「硬约定」补三行（bot 身份、人类署名、合并方式）。
 
 ## 不适用（前提不成立，不计入偏离）
 
 > 条件式判据写成「若你的工具存在 X」。本库不使用任何 agent 工具的共享配置文件、hooks 或 skills，
 > 这些条目的前提不成立。
 
+- `release/moving-tags`（旧 `R067`）：本库**从未移动过 tag**。`v1.4.0` 自创建起指向 `7b66cc3`
+  （1.4.0 的超集），当时判断"超集不能发更正版本"，决定不重钉——R067 的前提（发生过移动）不成立。
 - `layout/tool-settings`（旧 `R024`）：没有共享工具配置文件可提交。
 - `agent-config/permissions-deny`（旧 `R026`）：没有权限声明可写 `deny` 清单。
 - `agent-config/hook-scripts`（旧 `R034`）：没有 hooks。
@@ -71,7 +62,6 @@
 
 - `governance/owner`（旧 `R044`）：需要独立 owner 且开启 Code Owners 评审；本库是单人仓库，
   ruleset 的 `require_code_owner_review` 为 `false`。
-- `writing/untrusted-inputs`（旧 `R045`）：`AGENTS.md` 尚无「不可信输入」节。
 - 其余 L3 条目（含 `may`）：不影响 L2 符合性。
 
 ## 排期与复审
@@ -97,3 +87,6 @@
   （[ADR-0009](adr/0009-spec-only-no-tooling.md)）。
 - 本文件补自 2026-12-08 的审计：那次审计把「用 ADR 充当采用记录」列为不符合
   `adoption/record`，因为两份 ADR 缺 `specVersion`、目标档位、逐项落点与复审日期。
+- 2026-12-09 升到 5.1.0：新增 `guide/03` §2「不可信输入」与 `guide/05` §1.3「提交身份」两节，判据未改；
+  R012、`governance/commit-identity` 两项欠账已关，R067 改判「不适用」（从未移动过 tag）。
+  欠账只剩 R005 一条。
