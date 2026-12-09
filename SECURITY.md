@@ -8,7 +8,7 @@ Only the latest `specVersion` gets fixes. On an older one, upgrade first.
 
 | Version | Supported |
 |---|---|
-| 1.x | ✅ |
+| 5.x | ✅ |
 
 ## Reporting a vulnerability
 
