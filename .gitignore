@@ -16,3 +16,6 @@ desktop.ini
 *.bak
 *.log
 tmp/
+
+# 本地日志：环境现场（机器 / 路径 / 账号 / 时间）不进库（documents/environment-independent）
+.local/
