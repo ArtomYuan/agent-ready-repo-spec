@@ -37,7 +37,7 @@ Before you start
 3. If something is missing, ask me instead of guessing: can you read a private repo? can you see platform settings (branch protection / ruleset / Secrets)? which target level (L0–L3)? What you cannot see goes to "needs confirmation" with what blocks you.
 
 Audit
-- Walk all 55 index rows; each gets exactly one of four states: met / not met / not applicable / needs confirmation.
+- Walk all 57 index rows; each gets exactly one of four states: met / not met / not applicable / needs confirmation.
 - Look at the file system or the platform API, never from memory; what you cannot see goes to "needs confirmation" — never guess "met".
 - The authority is the criteria section of the host page; the index's 判据 column is only a navigation copy of the same sentence.
 - "Not applicable" needs a reason — "not needed" and "not done yet" are different things; write the reason down for the next person.
