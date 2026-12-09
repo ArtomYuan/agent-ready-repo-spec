@@ -43,7 +43,8 @@
   `rules/README.md` 是索引（一行一条：旧号 · ID · 级别 · 判据 · 承载页链接），**不含判据正文**。
   **ID 不等于路径**：`release/moving-tags` 的归属地是 `release/artifact.md`。
 - `templates/` — 复制到目标仓库的模板，含 `{{PLACEHOLDER}}`。
-- `docs/` — 设计说明与 ADR（`docs/adr/`）、实测证据（`docs/evidence/`）、文档地图（`docs/index.md`）。
+- `docs/` — 设计说明与 ADR（`docs/adr/`）、实测证据（`docs/evidence/`）、文档地图（`docs/index.md`）、
+  采用记录（`docs/adoption.md`，`specVersion` / 目标档位 / 欠账都记在那里）。
 - `.github/` — 平台文件：PR 模板、Issue 模板、CODEOWNERS。
 
 ## 硬约定
