@@ -22,7 +22,7 @@
 先读 [AGENTS.md](../AGENTS.md)（本仓库的事实源），再读 **[spec/agent-playbook.md](../spec/agent-playbook.md)**（按什么顺序做）。
 规则逐条在 [spec/rules/README.md](../spec/rules/README.md)。
 
-> 这套规范**不提供检查器**，任何语言都可以自己实现对 checklist 的解析。原因见
+> 这套规范**不提供检查器**，任何语言都可以自己实现对规则索引（`spec/rules/README.md`）的解析。原因见
 > [ADR-0009](adr/0009-spec-only-no-tooling.md)。
 
 ## 我在看设计
@@ -31,6 +31,7 @@
 |---|---|
 | 为什么这个库只有文档、不含可执行物 | [adr/0009-spec-only-no-tooling.md](adr/0009-spec-only-no-tooling.md) |
 | 为什么全部变更必须走 PR | [adr/0004-all-changes-via-pr.md](adr/0004-all-changes-via-pr.md) |
+| 为什么发布内容必须写「下一步」与「非目标」 | [adr/0005-publish-requires-next-step.md](adr/0005-publish-requires-next-step.md) |
 | 必需检查自锁的真实事故与恢复步骤 | [adr/0010-required-checks-self-lock.md](adr/0010-required-checks-self-lock.md) |
 | 为什么把"GitHub 管理面"提升成可判定条目（`R043`、`R060`–`R063`） | [adr/0011-github-management-rules.md](adr/0011-github-management-rules.md) |
 | 为什么"发布物怎么写"也要进清单（`R064`–`R070`） | [adr/0012-release-notes-spec.md](adr/0012-release-notes-spec.md) |

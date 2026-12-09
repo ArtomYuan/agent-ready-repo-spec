@@ -1,12 +1,12 @@
 # ADR-0009：只做规范文档——删掉全部可执行物，不再绑定任何语言或工具
 
-- 状态：Accepted
+- 状态：Accepted（落点约定已被 [ADR-0013](0013-rules-by-domain.md) 部分修订：唯一事实源改为各承载页的「条目」小节；"删掉全部可执行物"的理由不变）
 - 日期：2026-11-17
 - 决策者：@ArtomYuan
 - 取代：[ADR-0001](0001-rules-as-single-source.md)（规则以 JSON 为唯一事实源 + 检查器）、
   [ADR-0002](0002-checker-is-read-only.md)（检查器只读）、
   [ADR-0006](0006-github-action-distribution.md)（以 GitHub Action 分发）
-- 相关：[spec/checklist.md](../../spec/rules/README.md) · [guide/README.md](../../guide/README.md)
+- 相关：[spec/rules/README.md](../../spec/rules/README.md) · [guide/README.md](../../guide/README.md)
 
 ## 背景
 
