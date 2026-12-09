@@ -64,6 +64,9 @@ CI 整体不可用时，唯一出路是临时关闭保护（需要 admin 令牌�
   - `required_pull_request_reviews`：启用，**审批数 0**（允许自己合并，但必须走 PR）
   - `required_status_checks`：`引擎自测`、`自己体检自己`、`Windows + PowerShell 5.1 兼容`、`提交信息（commitlint）`
   - `enforce_admins = true`、`allow_force_pushes = false`、`allow_deletions = false`、`required_conversation_resolution = true`
+- **有效性（2026-12-09 回读）**：上面那 4 个 context 在 [ADR-0010](0010-required-checks-self-lock.md) 之后
+  已换成 `链接检查` / `双语配对`，审批数也已从 0 调到 **1**。这一节保留 2026-11-17 的读数，
+  **不代表现状**——现值以 ruleset 回读为准，原因见 [settings/branch-protection.md](../../spec/rules/settings/branch-protection.md)。
 - **验证记录**：开启后用 admin 令牌构造一个内容完全相同的提交，尝试 `PATCH /git/refs/heads/main`，
   返回 `422 Changes must be made through a pull request. 4 of 4 required status checks are expected.`，
   main 的 head 未变——说明"管理员也不能直推"确实成立。

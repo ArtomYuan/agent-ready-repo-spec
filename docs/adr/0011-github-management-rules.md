@@ -3,7 +3,7 @@
 - 状态：Accepted
 - 日期：2026-11-18
 - 决策者：@ArtomYuan
-- 相关：[spec/checklist.md](../../spec/rules/README.md) · [guide/07](../../guide/07-该开哪些设置.zh-CN.md) ·
+- 相关：[spec/rules/README.md](../../spec/rules/README.md) · [guide/07](../../guide/07-该开哪些设置.zh-CN.md) ·
   [ADR-0010](0010-required-checks-self-lock.md) · [ADR-0009](0009-spec-only-no-tooling.md)
 
 ## 背景
@@ -68,7 +68,7 @@
 **负面（必须承认）**
 
 - **条目数 37 → 48，L2 号段（`R020`–`R029`）用满**，"号段 = 档位"这个隐含约定从此不成立。
-  已在 `spec/README.md` 与 `spec/checklist.md` 改为：**级别以条目自己的"级别"列为准，号段只是一个永不复用的 ID。**
+  已在 `spec/README.md` 与规则索引（原 `spec/checklist.md`）改为：**级别以条目自己的"级别"列为准，号段只是一个永不复用的 ID。**
 - `R046` 的证据只有三个仓库（vscode / deno / supabase），且来自一次非随机采样——所以它是 `may`，
   而且**只覆盖"有没有双写"，不覆盖"写得好不好"**。
 - `R048` 与 `R029` 有表面张力：一个说"别关掉归属 trailer"，一个允许"在 PR 里声明"。
