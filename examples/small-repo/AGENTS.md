@@ -12,3 +12,13 @@ Project overview, module boundaries and design notes live in
 `make codegen`. Change the spec in `api/openapi.yaml`, then regenerate.
 
 Run `make check` before you say you are done. It is the same command CI runs.
+
+## Commands
+
+- `make check` — lint, type check, and the tests CI runs. Run it before you report done.
+- `make codegen` — regenerate the OpenAPI client after editing `api/openapi.yaml`.
+
+## Never
+
+- Commit `.env` files or machine-local paths.
+- Change `.github/workflows/` without explaining why in the PR.

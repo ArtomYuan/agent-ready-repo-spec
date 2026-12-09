@@ -5,7 +5,7 @@ These are **not** two templates to pick by repository size. They are the two end
 
 | | [`small-repo/`](small-repo/AGENTS.md) | [`medium-repo/`](medium-repo/AGENTS.md) |
 |---|---|---|
-| Root `AGENTS.md` | ~12 lines — every convention lives there | ~65 lines — split into sections |
+| Root `AGENTS.md` | 14 lines — every convention lives there | 70 lines — split into sections |
 | Where detail goes | nowhere; there is no detail | pushed down (subdirectory files, `CONTRIBUTING.md`, ADRs) |
 | Shape | **router**: point at the real document, plus the one rule people get wrong | **constraint + command + validation + automation map** |
 | Needs "why" written out | no room for it | yes, partly — the reason behind a constraint decides whether an agent works around it |

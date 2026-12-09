@@ -32,12 +32,12 @@ body:
     validations:
       required: true
   - type: textarea
-    id: check
+    id: acceptance
     attributes:
-      label: 判定方式
-      description: 已有的 check.kind 够用就写 kind + 参数；不够就说明新 kind 的语义
+      label: 验收标准
+      description: 怎么算做完了？给出可核对的判据、命令或反例
       placeholder: |
-        { "kind": "file-exists", "any": ["docs/index.md"] }
+        例：`docs/index.md` 新增一行；`grep -c "板块" spec/rules/README.md` 返回 8
     validations:
       required: true
   - type: textarea

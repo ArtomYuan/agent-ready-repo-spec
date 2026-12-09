@@ -38,7 +38,7 @@
 | 为什么规则按板块分**主题文档**、ID 换成 `板块/主题`（2.0.0） | [adr/0013-rules-by-domain.md](adr/0013-rules-by-domain.md) |
 | 为什么规范正文**零工具名**、通用术语表与旧 ID 映射在哪 | [adr/0014-tool-neutral-spec.md](adr/0014-tool-neutral-spec.md) |
 | 中英两版谁是事实源 | [adr/0008-bilingual-equal-status.md](adr/0008-bilingual-equal-status.md) |
-| **证据与实测数据** | [evidence/](evidence/)（按采集日期命名：仓库采样、本仓库自审、官方文档摘录、分支保护实测） |
+| **证据与实测数据** | [evidence/](evidence/)（按采集日期命名：仓库采样、本仓库自审、官方文档摘录、分支保护实测、App 权限传播实测） |
 
 历史决策（规则用 JSON、检查器只读、Action 分发）保留在 `adr/` 里，均已被 ADR-0009 取代。
 

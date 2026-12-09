@@ -97,7 +97,7 @@
 - 开分支前先查远端：`git ls-remote --heads origin <分支名>`——有输出就说明这名字用过，换一个。
   **注意**：合并后分支已被删，查不到旧名，所以查重只防"未合并的撞名"；"不复用"靠第二条的纪律。
 - **main 受保护**：所有变更都走 PR，直推会被拒绝（[ADR-0004](docs/adr/0004-all-changes-via-pr.md)）。
-- PR 描述用 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)，四段：改了什么 / 下一步 / 非目标 / 怎么验证的。
+- PR 描述用 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)：改了什么 / 为什么 / 影响面 / 下一步 / 非目标 / 怎么验证的 / 自检清单。
 
 ## main 的保护配置（动 CI 之前先看这张表）
 
